@@ -42,10 +42,10 @@
     sections.forEach(s => io.observe(s));
   }
 
-  /* ---------- masthead: sticky, so in-page links stop below it; its height changes with width ---------- */
+  /* ---------- masthead: its height, for the css that stops in-page links below it while it is sticky ---------- */
   const masthead = $(".masthead");
   if ("ResizeObserver" in window) {
-    new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = masthead.offsetHeight + "px"; }).observe(masthead);
+    new ResizeObserver(() => document.documentElement.style.setProperty("--masthead-h", masthead.offsetHeight + "px")).observe(masthead);
   }
 
   /* ---------- data: projects and writing from data/feed.json ---------- */
