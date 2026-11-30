@@ -97,6 +97,12 @@ main > * { position: relative; }
   .masthead__nav a { display: inline-flex; align-items: center; min-height: 40px; }
   .masthead__brand { min-height: 40px; align-items: center; }
 }
+/* desktop and tablet: the masthead stays in view on scroll (on phones it is too tall, so it scrolls away);
+   main.js keeps --masthead-h at its height so in-page links stop below it */
+@media (min-width: 721px) {
+  html { scroll-padding-top: var(--masthead-h, 0px); }
+  .masthead { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+}
 
 /* ---------- opener ---------- */
 .hero {

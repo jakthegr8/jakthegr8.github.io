@@ -42,6 +42,12 @@
     sections.forEach(s => io.observe(s));
   }
 
+  /* ---------- masthead: its height, for the css that stops in-page links below it while it is sticky ---------- */
+  const masthead = $(".masthead");
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => document.documentElement.style.setProperty("--masthead-h", masthead.offsetHeight + "px")).observe(masthead);
+  }
+
   /* ---------- data: projects and writing from data/feed.json ---------- */
   // The HTML ships with a static copy of these lists; the feed, refreshed daily by
   // .github/workflows/feeds.yml, replaces them when it loads.
