@@ -71,6 +71,7 @@ main > * { position: relative; }
 
 /* ---------- masthead ---------- */
 .masthead {
+  position: sticky; top: 0; z-index: 10; background: var(--bg); /* stays in view on scroll; main.js offsets in-page links by its height */
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px;
   padding: 20px 0;
   border-bottom: 1px solid var(--ink);
