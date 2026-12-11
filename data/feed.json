@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-10T18:26:12.105Z",
+ "generated": "2026-12-11T19:44:30.874Z",
  "profile": {
-  "repos": 40,
+  "repos": 42,
   "gists": 69,
   "since": "2009-12-08T06:57:28Z"
  },
@@ -992,12 +992,30 @@
  ],
  "repos": [
   {
+   "name": "jak-turnmeter",
+   "url": "https://github.com/jakthegr8/jak-turnmeter",
+   "description": "Claude Code mod: a turn's tokens, time and cost, estimated before you send and measured after",
+   "language": "TypeScript",
+   "stars": 0,
+   "pushed": "2026-12-11T16:49:16Z",
+   "created": "2026-12-11T09:08:54Z"
+  },
+  {
+   "name": "claude-remote-mcp-plugin",
+   "url": "https://github.com/jakthegr8/claude-remote-mcp-plugin",
+   "description": "Template: a Claude Code plugin whose prompts and logic stay on your own remote MCP server",
+   "language": "Python",
+   "stars": 0,
+   "pushed": "2026-12-11T16:06:00Z",
+   "created": "2026-12-11T09:16:15Z"
+  },
+  {
    "name": "jakthegr8.github.io",
    "url": "https://github.com/jakthegr8/jakthegr8.github.io",
    "description": "My personal website",
    "language": "HTML",
    "stars": 0,
-   "pushed": "2026-12-09T16:55:40Z",
+   "pushed": "2026-12-10T18:26:13Z",
    "created": "2020-03-02T11:16:50Z"
   },
   {
@@ -1165,7 +1183,7 @@
  ],
  "contributions": {
   "user": "tulifo-arun",
-  "total": 3682,
+  "total": 3807,
   "days": [
    [
     "2025-12-07",
@@ -2642,6 +2660,10 @@
    [
     "2026-12-10",
     22
+   ],
+   [
+    "2026-12-11",
+    125
    ]
   ]
  }
