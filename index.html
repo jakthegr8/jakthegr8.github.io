@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=b341081c">
+  <link rel="stylesheet" href="css/main.css?v=d1292967">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -141,22 +141,32 @@
             <img class="office__img" src="img/office.svg" width="800" height="400" loading="lazy" alt="Pixel-art office: six agents type at their desks, one walks to the meeting room and back, three meet at the whiteboard and table, a dog patrols the hall and a cat sleeps.">
           </figure>
           <div class="plugin">
-            <p class="label label--accent">Open source · Claude Code plugin</p>
-            <h4 class="plugin__name"><a href="https://github.com/Tulifo/anu" target="_blank" rel="noopener">anu ↗</a></h4>
-            <p class="plugin__text">Idea to merged code in any app. You approve the design and merge the PRs; in between, anu writes the brief, draws the screens and splits the tasks, then an agent team — tech lead, two senior devs, QA and security — builds, checks and opens each PR.</p>
-            <code class="plugin__cmd">claude plugin marketplace add Tulifo/anu</code>
-            <code class="plugin__cmd">claude plugin install anu@anu</code>
+            <div class="plugin__body">
+              <p class="label label--accent">Open source · Claude Code plugin</p>
+              <h4 class="plugin__name"><a href="https://github.com/Tulifo/anu" target="_blank" rel="noopener">anu-agent-DLC-framework ↗</a></h4>
+              <p class="plugin__text">Idea to merged code in any app. You approve the design and merge the PRs; in between, anu writes the brief, draws the screens and splits the tasks, then an agent team — tech lead, two senior devs, QA and security — builds, checks and opens each PR.</p>
+              <code class="plugin__cmd">claude plugin marketplace add Tulifo/anu</code>
+              <code class="plugin__cmd">claude plugin install anu@anu</code>
+            </div>
+            <video class="plugin__video" src="video/anu-agent-dlc-framework.mp4" poster="video/anu-agent-dlc-framework.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="anu-agent-DLC-framework in 18 seconds, no sound: you approve the design, agents build and check, you merge"></video>
           </div>
           <div class="plugin">
-            <p class="label label--accent">Open source · Claude Code mod</p>
-            <h4 class="plugin__name"><a href="https://github.com/jakthegr8/jak-turnmeter" target="_blank" rel="noopener">JAK Turnmeter ↗</a></h4>
-            <p class="plugin__text">An estimate before you press Enter. A band above the prompt box shows the tokens, time and cost your next turn is likely to take, suggests a better-fitting model, then shows what the turn really took.</p>
-            <code class="plugin__cmd">claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter</code>
+            <div class="plugin__body">
+              <p class="label label--accent">Open source · Claude Code mod</p>
+              <h4 class="plugin__name"><a href="https://github.com/jakthegr8/jak-turnmeter" target="_blank" rel="noopener">AKJ Turnmeter ↗</a></h4>
+              <p class="plugin__text">An estimate before you press Enter. A band above the prompt box shows the tokens, time and cost your next turn is likely to take, suggests a better-fitting model, then shows what the turn really took.</p>
+              <code class="plugin__cmd">claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter</code>
+            </div>
+            <video class="plugin__video" src="video/akj-turnmeter.mp4" poster="video/akj-turnmeter.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="AKJ Turnmeter in 18 seconds, no sound: the estimate before you send, the price on four models, and what the turn took"></video>
           </div>
           <div class="plugin">
-            <p class="label label--accent">Open source · Template</p>
-            <h4 class="plugin__name"><a href="https://github.com/jakthegr8/claude-remote-mcp-plugin" target="_blank" rel="noopener">Remote MCP plugin ↗</a></h4>
-            <p class="plugin__text">Share a Claude Code plugin without sharing its prompts. The plugin is a thin shell; the prompts, logic and model calls stay on your own remote MCP server, with API keys, rate limits and a daily token budget per customer. Start with the <a class="inline" href="https://github.com/jakthegr8/claude-remote-mcp-plugin/blob/main/GUIDE.md" target="_blank" rel="noopener">friendly guide</a>.</p>
+            <div class="plugin__body">
+              <p class="label label--accent">Open source · Template</p>
+              <h4 class="plugin__name"><a href="https://github.com/jakthegr8/claude-remote-mcp-plugin" target="_blank" rel="noopener">Remote MCP plugin ↗</a></h4>
+              <p class="plugin__text">Share a Claude Code plugin without sharing its prompts. The plugin is a thin shell; the prompts, logic and model calls stay on your own remote MCP server, with API keys, rate limits and a daily token budget per customer. Start with the <a class="inline" href="https://github.com/jakthegr8/claude-remote-mcp-plugin/blob/main/GUIDE.md" target="_blank" rel="noopener">friendly guide</a>.</p>
+              <p class="plugin__credit">Video music: Sascha Ende, <a class="inline" href="https://ende.app/en" target="_blank" rel="noopener">ende.app</a>, <a class="inline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+            </div>
+            <video class="plugin__video" src="video/remote-mcp-plugin.mp4" poster="video/remote-mcp-plugin.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="The remote MCP plugin in 25 seconds, with music: a restaurant where the customer gets the dish but never sees the recipe"></video>
           </div>
         </div>
       </section>
@@ -332,10 +342,10 @@
           <div class="list">
             <h3 class="label label--accent">Selected repositories</h3>
             <div class="list__items" data-projects>
-              <a class="item" href="https://github.com/Tulifo/anu" target="_blank" rel="noopener" data-pinned><span class="item__top"><span class="item__name">Tulifo/anu ↗</span><span class="item__meta">Claude Code plugin · 2026</span></span><span class="item__text">Idea to merged code in any app. You approve the design and merge the PRs; in between, anu writes the brief, draws the screens and splits the tasks, then an agent team — tech lead, two senior devs, QA and security — builds, checks and opens each PR.</span></a>
+              <a class="item" href="https://github.com/Tulifo/anu" target="_blank" rel="noopener" data-pinned><span class="item__top"><span class="item__name">anu-agent-DLC-framework ↗</span><span class="item__meta">Claude Code plugin · 2026</span></span><span class="item__text">Idea to merged code in any app. You approve the design and merge the PRs; in between, anu writes the brief, draws the screens and splits the tasks, then an agent team — tech lead, two senior devs, QA and security — builds, checks and opens each PR.</span></a>
               <!-- A div, not an <a> like the others: it holds three links, and links cannot nest. -->
               <div class="item" data-pinned><span class="item__top"><a class="item__name" href="https://github.com/jakthegr8/repolens" target="_blank" rel="noopener">RepoLens ↗</a><span class="item__meta">Python, TypeScript · 2026</span></span><span class="item__text">Ask a codebase questions in plain English. Every answer cites its files and lines, and the server checks each citation against the indexed code.</span><span class="item__text">Try the <a class="inline" href="https://repolens-demo.southindia.cloudapp.azure.com" target="_blank" rel="noopener">live demo</a> (<a class="inline" href="#contact">ask me for the password</a>) or watch the <a class="inline" href="https://www.loom.com/share/b2f33d58115548039b379234f16ae9bc" target="_blank" rel="noopener">video tour</a> (4 min 34 s).</span></div>
-              <a class="item" href="https://github.com/jakthegr8/jak-turnmeter" target="_blank" rel="noopener" data-pinned><span class="item__top"><span class="item__name">JAK Turnmeter ↗</span><span class="item__meta">Claude Code mod, TypeScript · 2026</span></span><span class="item__text">A turn's tokens, time and cost in Claude Code: estimated before you send, measured after.</span></a>
+              <a class="item" href="https://github.com/jakthegr8/jak-turnmeter" target="_blank" rel="noopener" data-pinned><span class="item__top"><span class="item__name">AKJ Turnmeter ↗</span><span class="item__meta">Claude Code mod, TypeScript · 2026</span></span><span class="item__text">A turn's tokens, time and cost in Claude Code: estimated before you send, measured after.</span></a>
               <a class="item" href="https://github.com/jakthegr8/claude-remote-mcp-plugin" target="_blank" rel="noopener" data-pinned><span class="item__top"><span class="item__name">Remote MCP plugin ↗</span><span class="item__meta">Template, Python · 2026</span></span><span class="item__text">A Claude Code plugin template whose prompts and logic stay on your own remote MCP server.</span></a>
               <a class="item" href="https://github.com/jakthegr8/infracity" target="_blank" rel="noopener"><span class="item__top"><span class="item__name">infracity ↗</span><span class="item__meta">Ruby · 2017</span></span><span class="item__text">A social-good application in Rails — winner of a national-level hackathon.</span></a>
               <a class="item" href="https://github.com/jakthegr8/konva-ext" target="_blank" rel="noopener"><span class="item__top"><span class="item__name">konva-ext ↗</span><span class="item__meta">JavaScript · 2018</span></span><span class="item__text">Konva.js canvas editing, extended with interactive resize.</span></a>

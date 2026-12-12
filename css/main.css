@@ -191,7 +191,11 @@ main > * { position: relative; }
 .heat .l4, .heat__legend .l4 { background: var(--accent); }
 @media (max-width: 720px) { .heat__cells { --gap: 2px; } }
 .office__img { display: block; width: 100%; max-width: 800px; height: auto; }
-.plugin { border: 2px solid var(--accent); padding: 20px clamp(16px, 2vw, 24px); display: flex; flex-direction: column; gap: 8px; }
+.plugin { border: 2px solid var(--accent); padding: 20px clamp(16px, 2vw, 24px); display: grid; gap: 20px clamp(24px, 3vw, 48px); align-items: center; }
+.plugin__body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.plugin__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); background: var(--bg); }
+.plugin__credit { font-size: 13px; color: var(--muted); }
+@media (min-width: 900px) { .plugin { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); } }
 .plugin__name { font: 600 28px/1 var(--sans); letter-spacing: -0.03em; }
 .plugin__name a { color: var(--accent); }
 .plugin__text { color: var(--body); max-width: 72ch; }
@@ -260,7 +264,7 @@ main > * { position: relative; }
 .item:last-child { border-bottom: 1px solid var(--rule); }
 .item:hover { text-decoration: none; }
 .item:hover .item__name, .item:hover .item__title { color: var(--accent); }
-.item__top { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.item__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
 .item__name { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; transition: color 0.2s; }
 .item__meta { font: 400 12px/1.4 var(--mono); color: var(--muted); white-space: nowrap; }
 .item__text { font-size: 15px; color: var(--body); }
