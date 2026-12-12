@@ -148,7 +148,6 @@ main > * { position: relative; }
 .section__head h2 { font-size: clamp(32px, 2.6vw, 36px); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; max-width: 20em; }
 .section__intro { color: var(--body); max-width: 40em; margin-top: -8px; }
 .block { display: flex; flex-direction: column; gap: 16px; }
-.note { font-size: 15px; color: var(--muted); max-width: 46em; }
 .footnote { border-top: 1px solid rgba(13, 13, 12, 0.2); padding-top: 14px; font: 400 12px/1.5 var(--mono); color: var(--muted); }
 #now { gap: 48px; }
 
@@ -161,17 +160,6 @@ main > * { position: relative; }
 .facts > div { border-top: 1px solid var(--ink); padding: 14px 0 18px; display: flex; flex-direction: column; gap: 6px; }
 .facts dd { font-size: 40px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; }
 .facts dt { font: 400 12px/1.4 var(--mono); color: var(--muted); }
-
-/* steps */
-.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; }
-.steps li { border-top: 1px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
-.steps li.is-model { border-top: 2px solid var(--accent); padding-top: 11px; }
-.steps__n { font: 500 12px/1.4 var(--mono); color: var(--muted); }
-.is-model .steps__n { color: var(--accent); }
-.steps li.is-people { border-top: 2px solid var(--ink); padding-top: 11px; }
-.is-people .steps__n { color: var(--ink); }
-.steps__t { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
-@media (max-width: 720px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* activity heatmaps */
 .heat { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--ink); padding-top: 14px; }
@@ -307,6 +295,84 @@ main > * { position: relative; }
 .contact__links a:hover { text-decoration: none; padding-left: 6px; transition: padding 0.2s; }
 @media (max-width: 720px) { .contact__links { flex-basis: 100%; } }
 
+/* ---------- isometric stages: the Xiya walkthrough and the RepoLens layers; js/main.js draws the scenes ---------- */
+.stage {
+  --s-tx: #f2f2ef; --s-mut: #a3a3b0; --s-rule: rgba(255, 255, 255, 0.24); --s-acc: #6f82ff; --s-glow: #2f4bff; --s-pad: clamp(20px, 3vw, 36px);
+  display: flex; flex-direction: column; gap: 16px; padding: var(--s-pad); overflow: hidden;
+  background: radial-gradient(90% 75% at 50% 36%, #1b2058 0%, #0c0c12 64%); color: var(--s-tx);
+}
+.stage :focus-visible { outline-color: var(--s-tx); }
+.stage .label--dot::before { background: var(--s-acc); }
+.stage svg { display: block; width: 100%; height: auto; }
+.stage__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 44px; }
+.stage__toggle { min-height: 44px; padding: 0 14px; border: 1px solid var(--s-rule); font: 500 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; transition: border-color 0.2s; }
+.stage__toggle:hover { border-color: var(--s-tx); }
+.stage__title { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+/* the steps under the Xiya scene; the bar on the step in view fills while the stage plays */
+.stage__tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+.stage__tab { position: relative; width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left; border-top: 1px solid var(--s-rule); padding-top: 12px; color: var(--s-mut); transition: color 0.3s; }
+.stage__tab[aria-pressed="true"] { color: var(--s-tx); }
+.stage__tab::before { content: ""; position: absolute; left: 0; top: -2px; width: 0; height: 3px; background: var(--s-acc); }
+.stage__tab[aria-pressed="true"]::before { width: 100%; }
+.stage__tab.is-people::before { background: var(--s-tx); }
+.stage__n { font: 500 12px/1.4 var(--mono); }
+.is-model .stage__n { color: var(--s-acc); }
+.stage__t { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+.stage__cap { font-size: 19px; line-height: 1.45; max-width: 44em; min-height: 2.9em; margin-top: 6px; text-wrap: pretty; }
+.stage__cap b { display: none; font-weight: 600; }
+/* RepoLens: the drawing beside its five layers */
+.stage.is-live .stage__body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 8px 40px; align-items: center; }
+.stage__art svg { max-width: 520px; margin: 0 auto; }
+.stage__row { position: relative; width: 100%; display: flex; flex-direction: column; gap: 2px; text-align: left; border-top: 1px solid var(--s-rule); padding: 14px 0 14px 18px; color: var(--s-mut); transition: color 0.3s; }
+.stage__row b { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.stage__row span { font-size: 15px; }
+.stage__row[aria-pressed="true"] { color: var(--s-tx); }
+.stage__row[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; background: var(--s-acc); }
+/* inside the drawings */
+.iso-f { stroke-width: 1.1; stroke-linejoin: round; }
+.iso-road { fill: none; stroke-linejoin: round; }
+.iso-blur { filter: blur(5px); }
+.iso-glow { fill: var(--s-glow); opacity: 0.8; filter: blur(7px); }
+.iso-run { transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1); }
+.iso-sh { fill: var(--s-glow); opacity: 0.28; filter: blur(14px); transition: opacity 0.5s; }
+.iso-st { opacity: 0.82; cursor: pointer; transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.5s; }
+.iso-inset { fill: none; stroke: var(--s-acc); stroke-width: 1.6; opacity: 0.4; vector-effect: non-scaling-stroke; }
+.iso-pf.is-on .iso-sh { opacity: 0.85; }
+.iso-pf.is-on .iso-st { opacity: 1; transform: translateY(-12px); }
+.iso-pf.is-on .iso-inset { opacity: 1; }
+.iso-ring { fill: none; stroke: #f6f6f2; stroke-width: 2; opacity: 0.5; transform-box: fill-box; transform-origin: center; }
+.iso-rail { fill: none; stroke: var(--s-rule); stroke-width: 1.5; }
+.iso-lift { transition: transform 0.7s cubic-bezier(0.6, 0, 0.3, 1); }
+.iso-ly { opacity: 0.62; cursor: pointer; transition: transform 0.6s cubic-bezier(0.3, 1.2, 0.5, 1), opacity 0.5s; }
+.iso-ly.is-on { opacity: 1; transform: translate(70px, 40.4px); }
+@media (max-width: 720px) {
+  .stage:not(.is-live) .stage__tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* a phone shows one platform at a time: the drawing is 2.7 screens wide and slides to the step in view (--fx) */
+  .is-live .stage__cam { overflow: hidden; margin: 0 calc(-1 * var(--s-pad)); }
+  .is-live .stage__cam svg { width: 270%; margin-left: calc((0.5 - var(--fx, 0.5) * 2.7) * 100%); transition: margin-left 0.9s cubic-bezier(0.6, 0, 0.3, 1); }
+  .is-live .stage__tabs { gap: 8px; }
+  .is-live .stage__t { display: none; }
+  .is-live .stage__cap b { display: block; }
+  .stage.is-live .stage__body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iso-bob { animation: iso-bob 2.6s ease-in-out infinite alternate; }
+  .iso-ring { animation: iso-ring 2.4s ease-out infinite; }
+  .iso-scan { animation: iso-scan 1.7s ease-in-out infinite alternate; }
+  .iso-dot { animation: iso-blink 1.2s infinite; }
+  .iso-flow { animation: iso-flow 1s linear infinite; }
+  .stage.is-playing .stage__tab[aria-pressed="true"]::before { animation: stage-fill var(--ms) linear; }
+  /* paused by its button, or off screen: nothing in the stage moves */
+  .stage:not(.is-playing) * { animation-play-state: paused; }
+  @keyframes iso-bob { to { transform: translateY(-8px); } }
+  @keyframes iso-ring { from { transform: scale(0.3); opacity: 0.95; } to { transform: scale(1.55); opacity: 0; } }
+  @keyframes iso-scan { to { transform: translateY(58px); } }
+  @keyframes iso-blink { 50% { opacity: 0.2; } }
+  @keyframes iso-flow { to { stroke-dashoffset: -15; } }
+  @keyframes stage-fill { from { width: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .stage *, .stage *::before { transition: none !important; } }
+
 /* footer, toast */
 .footer { padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 .toast {
@@ -318,7 +384,7 @@ main > * { position: relative; }
 
 /* ---------- print ---------- */
 @media print {
-  .btn, .copy, .toast, .skip { display: none !important; }
-  .contact { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .btn, .copy, .toast, .skip, .stage__toggle { display: none !important; }
+  .contact, .stage { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .portrait__img { mix-blend-mode: normal; filter: none; }
 }
