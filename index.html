@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=d1292967">
+  <link rel="stylesheet" href="css/main.css?v=c12cfe31">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -79,16 +79,21 @@
           </dl>
         </div>
 
-        <div class="block">
-          <h3 class="label label--accent">How an interview with Xiya works</h3>
-          <ol class="steps">
-            <li><span class="steps__n">01</span><span class="steps__t">Candidate joins</span></li>
-            <li><span class="steps__n">02</span><span class="steps__t">Integrity checks</span></li>
-            <li class="is-model"><span class="steps__n">03 · model</span><span class="steps__t">Xiya interviews</span></li>
-            <li class="is-model"><span class="steps__n">04 · model</span><span class="steps__t">Rubric scoring</span></li>
-            <li class="is-people"><span class="steps__n">05 · people</span><span class="steps__t">People decide</span></li>
+        <div class="stage" data-stage="xiya">
+          <div class="stage__head">
+            <h3 class="label label--dot label--light">How an interview with Xiya works</h3>
+            <button class="stage__toggle" type="button" hidden>Pause</button>
+          </div>
+          <!-- js/main.js draws the scene here and plays the steps; without it the steps and the caption still read -->
+          <div class="stage__cam" data-stage-art></div>
+          <ol class="stage__tabs">
+            <li><button class="stage__tab" type="button" data-text="Xiya introduces the role in the candidate's own language and records consent before anything is shared."><span class="stage__n">01</span><span class="stage__t">Candidate joins</span></button></li>
+            <li><button class="stage__tab" type="button" data-text="Xiya confirms each candidate live before the interview starts."><span class="stage__n">02</span><span class="stage__t">Integrity checks</span></button></li>
+            <li><button class="stage__tab is-model" type="button" data-text="Xiya runs the full interview by voice and asks its own follow-up questions."><span class="stage__n">03 · model</span><span class="stage__t">Xiya interviews</span></button></li>
+            <li><button class="stage__tab is-model" type="button" data-text="Xiya scores the answers against a rubric and explains its recommendation."><span class="stage__n">04 · model</span><span class="stage__t">Rubric scoring</span></button></li>
+            <li><button class="stage__tab is-people" type="button" data-text="The hiring team gets one clear report. The decision stays with a person."><span class="stage__n">05 · people</span><span class="stage__t">People decide</span></button></li>
           </ol>
-          <p class="note">Xiya introduces the role in the candidate's own language and records consent before anything is shared, then asks its own follow-ups, scores against a rubric and explains its recommendation. The decision stays with a person.</p>
+          <p class="stage__cap">Xiya introduces the role in the candidate's own language and records consent before anything is shared, then asks its own follow-ups, scores against a rubric and explains its recommendation. The decision stays with a person.</p>
         </div>
 
         <div class="block">
@@ -343,6 +348,24 @@
         <header class="section__head">
           <h2>Earlier work and writing.</h2>
         </header>
+        <div class="stage" data-stage="repolens">
+          <div class="stage__head">
+            <p class="label label--dot label--light">RepoLens · open source</p>
+            <button class="stage__toggle" type="button" hidden>Pause</button>
+          </div>
+          <h3 class="stage__title">How a cited answer is made</h3>
+          <div class="stage__body">
+            <!-- js/main.js draws the five layers here, the code index at the bottom; the list reads top to bottom the same way -->
+            <div class="stage__art" data-stage-art></div>
+            <ol class="stage__rows" reversed>
+              <li><button class="stage__row" type="button"><b>Cited answer</b><span>Each citation opens the exact file and lines.</span></button></li>
+              <li><button class="stage__row" type="button"><b>Citation check</b><span>The server drops any citation it cannot match to the sources.</span></button></li>
+              <li><button class="stage__row" type="button"><b>Claude writes</b><span>The answer streams in from the code it was shown.</span></button></li>
+              <li><button class="stage__row" type="button"><b>Two searches at once</b><span>By meaning and by matching words.</span></button></li>
+              <li><button class="stage__row" type="button"><b>Code index</b><span>Split along functions and classes, in one Postgres database.</span></button></li>
+            </ol>
+          </div>
+        </div>
         <div class="work">
           <div class="list">
             <h3 class="label label--accent">Selected repositories</h3>
@@ -401,6 +424,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=ec57c357"></script>
+  <script src="js/main.js?v=5e48969d"></script>
 </body>
 </html>
