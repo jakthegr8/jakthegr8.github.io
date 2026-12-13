@@ -19,6 +19,19 @@
   hints();
   addEventListener("resize", hints);
 
+  /* ---------- plugin films: a play button in place of the control bar, until the film starts ---------- */
+  document.querySelectorAll("video[controls]").forEach(v => {
+    const b = document.createElement("button"), t = document.createElement("span");
+    b.type = "button";
+    b.className = "play";
+    b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
+    t.textContent = `▶ Play · ${v.dataset.len} s`;
+    b.append(t);
+    b.addEventListener("click", () => { b.remove(); v.controls = true; v.play(); v.focus(); });
+    v.controls = false; // without this script the browser's own controls stay
+    v.after(b);
+  });
+
   /* ---------- floating buttons: on small screens they wait for the first scroll ---------- */
   const fabs = $(".fabs"), showFabs = () => fabs.classList.toggle("on", scrollY > 300);
   showFabs();
@@ -43,7 +56,7 @@
     let html = "";
     for (let t = start; t <= end; t += DAY) {
       const iso = new Date(t).toISOString().slice(0, 10);
-      if (t < utc(from)) { html += "<i class=\"out\"></i>"; continue; }
+      if (t < utc(from)) { html += "<i class=\"out\" title=\"Before tracking began\"></i>"; continue; }
       const n = counts.get(iso) || 0;
       html += n || !isActive.has(iso)
         ? `<i class="l${level(n)}" title="${n} ${unit} on ${fmtDate(iso)}"></i>`
