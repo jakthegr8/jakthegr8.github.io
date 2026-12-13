@@ -4,9 +4,11 @@ Personal site of Arun Kumar Jayakodi — https://akj.is-a.dev (also https://jakt
 
 The custom domain comes from the `CNAME` file and the is-a.dev record in [is-a-dev/register](https://github.com/is-a-dev/register/blob/main/domains/akj.json).
 
-Plain HTML, CSS and JavaScript; no build step.
+Plain HTML, CSS and JavaScript, no framework. One script writes the page; nothing else is built.
 
-- `index.html`, `css/main.css`, `js/main.js` — the page. One static page: Schibsted Grotesk + JetBrains Mono from Google Fonts, a cobalt accent, no framework
+- `scripts/build-page.mjs` — writes `index.html`: the text, the isometric drawings and the experience map. Edit the page here, not in `index.html`, then run `node scripts/build-page.mjs && node scripts/stamp-assets.mjs`
+- `css/main.css`, `js/main.js` — the static rules, and the script that fills the activity heatmaps from `data/`. Plus Jakarta Sans + JetBrains Mono from Google Fonts, a cobalt accent
+- `img/logo-*` — marks of the institutes and companies named under Credentials. They belong to their owners; the page uses them only to name those places
 - `scripts/stamp-assets.mjs` — run after editing `css/` or `js/`; it versions the asset links in `index.html` so browsers never mix new HTML with cached CSS/JS
 - `data/feed.json` — Medium posts, Blogspot posts and GitHub repos, rebuilt daily by `.github/workflows/feeds.yml` via `scripts/fetch-feeds.mjs`
 
