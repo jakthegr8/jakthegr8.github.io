@@ -83,16 +83,17 @@ const roof = (cx, cy, w, d, h, i) => `<polygon ${lit(i)} points="${pts([iso(cx -
 const glow = (cx, cy, r, i) => `<polygon ${lit(i)} points="${pts([iso(cx - r, cy - r, SLAB), iso(cx + r, cy - r, SLAB), iso(cx + r, cy + r, SLAB), iso(cx - r, cy + r, SLAB)])}" fill="${BLUE}" fill-opacity=".22" stroke="${BLUE}" stroke-width="1.5"/>`;
 const TXT = `font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="12" font-weight="600"`;
 // A number badge that is always there; the company name opens beside it only while its step is lit.
-const tag = (num, name, steps) => { const w1 = num.length * 7 + 12, w2 = name.length * 7 + 16;
+// `left` opens the name on the left, where the right side would cover a neighbour's badge.
+const tag = (num, name, steps, left) => { const w1 = num.length * 7 + 12, w2 = name.length * 7 + 16, nx = left ? -w1 / 2 - w2 : w1 / 2;
   return `<path d="M0 0V14" stroke="${INK}" stroke-width="1"/><rect x="${-w1 / 2}" y="-20" width="${w1}" height="20" fill="${INK}"/><text x="0" y="-6" text-anchor="middle" fill="#ffffff" ${TXT}>${num}</text>`
-    + steps.map(i => `<g ${lit(i)}><rect x="${-w1 / 2}" y="-20" width="${w1}" height="20" fill="${BLUE}"/><text x="0" y="-6" text-anchor="middle" fill="#ffffff" ${TXT}>${num}</text><rect x="${w1 / 2}" y="-20" width="${w2}" height="20" fill="#ffffff" stroke="${BLUE}" stroke-width="1.5"/><text x="${w1 / 2 + 8}" y="-6" fill="${INK}" ${TXT}>${name}</text></g>`).join(""); };
+    + steps.map(i => `<g ${lit(i)}><rect x="${-w1 / 2}" y="-20" width="${w1}" height="20" fill="${BLUE}"/><text x="0" y="-6" text-anchor="middle" fill="#ffffff" ${TXT}>${num}</text><rect x="${nx}" y="-20" width="${w2}" height="20" fill="#ffffff" stroke="${BLUE}" stroke-width="1.5"/><text x="${nx + 8}" y="-6" fill="${INK}" ${TXT}>${name}</text></g>`).join(""); };
 const STOPS = [
   { n: "01", name: "Lister · mobile-worx", land: "india", ll: [80.2, 13], steps: [0], b: [18, 18, 20, "w", 2] },
   { n: "02", name: "Wipro", land: "india", ll: [78.6, 18.2], steps: [1], b: [18, 18, 32, "w", 3] },
   { n: "03", name: "Accenture", land: "india", ll: [74, 19.6], steps: [2], b: [20, 20, 44, "w", 4] },
-  { n: "04", name: "Francium", land: "india", ll: [77.4, 27.4], steps: [3], b: [20, 20, 28, "l", 2] },
+  { n: "04", name: "Francium", left: true, land: "india", ll: [77.4, 27.4], steps: [3], b: [20, 20, 28, "l", 2] },
   { n: "05–06", name: "Watermark Insights", land: "us", ll: [-98, 38.6], steps: [4, 5], b: [24, 20, 46, "w", 4] },
-  { n: "07", name: "Independent", land: "india", ll: [76.8, 13], steps: [6], b: [16, 16, 14, "k", 1] },
+  { n: "07", name: "Independent", left: true, land: "india", ll: [76.8, 13], steps: [6], b: [16, 16, 14, "k", 1] },
   { n: "08", name: "Tulifo", land: "india", ll: [80, 22.4], steps: [7], b: [22, 22, 62, "b", 5] },
 ].map(s => { const [x, y] = geo(LANDS[s.land], ...s.ll); return { ...s, x, y, door: [x + 3, y + s.b[1] / 2 + 10] }; });
 const stopOf = STOPS.flatMap((s, k) => s.steps.map(() => k)); // step index -> stop index
@@ -113,7 +114,7 @@ const spokes = VISITS.map(([i, k]) => spoke(doorPt(stopOf[i]), k === "us" ? door
 const buildings = STOPS.map((s, k) => ({ k, s })).sort((a, b) => a.s.x + a.s.y - b.s.x - b.s.y).map(({ s }) => { const [w, d, h, c, rows] = s.b;
   return s.steps.map(i => glow(s.x, s.y, Math.max(w, d) / 2 + 9, i)).join("") + tower(s.x, s.y, w, d, h, c, rows) + (c === "b" ? "" : s.steps.map(i => roof(s.x, s.y, w, d, h, i)).join(""))
     + (s.n === "08" ? at(s.x, s.y, SLAB + h + 16, orb(9)) : "") + (s.n === "07" ? person(s.x + 16, s.y + 4, SLAB, .5) : ""); }).join("");
-const tags = STOPS.map(s => at(s.x, s.y, SLAB + s.b[2] + (s.n === "08" ? 46 : 14), tag(s.n, s.name, s.steps))).join("");
+const tags = STOPS.map(s => at(s.x, s.y, SLAB + s.b[2] + (s.n === "08" ? 46 : 14), tag(s.n, s.name, s.steps, s.left))).join("");
 const expMap = svg("-600 -292 1200 584", "A map of six countries drawn as raised islands. A building stands for each company, numbered 01 to 08, and a dotted route runs from the first company in Chennai in 2008 to Tulifo in 2026.",
   `<g class="fade"><path d="${grid}" fill="none" stroke="${INK}" stroke-opacity=".1"/></g>${landArt}
 <path d="${routeD}" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
@@ -156,15 +157,16 @@ const mark = (slug, initials, size, mt = 0) => {
 };
 const row = (t, r, m = "") => `<div style="flex: 1 1 auto; display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid ${RULE}; font-size: 15.5px; font-weight: 500">${m}<span style="flex: 1 1 auto; min-width: 0">${t}</span><span style="flex: none; font-family: ${MONO}; font-size: 13px; font-weight: 400; line-height: 23px; color: ${MUT}">${r}</span></div>`;
 const edu = (inst, prog, m = "") => `<div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid ${RULE}">${m}<div style="min-width: 0"><div style="font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.025em">${inst}</div><div style="margin-top: 4px; font-size: 15.5px; color: ${BODY}">${prog}</div></div></div>`;
-const tour = (src, href, len, alt) => `<a href="${href}" aria-label="${alt}" style="position: relative; flex: 0 1 152px; min-width: 0; display: block; border: 1px solid ${RULE}; background: ${TINT}; text-decoration: none"><img src="${A}${src}" alt="${alt}" width="152" height="86" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><span style="position: absolute; left: 0; bottom: 0; padding: 3px 8px; background: ${NIGHT}; color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">▶ ${len}</span></a>`;
-const work = (g, tag, title, text, links, media = "") => `<div style="background: #ffffff; border: 1px solid ${RULE}; padding: 12px 26px 22px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">${glyph(G[g], 120)}${media}</div>${label(tag)}<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em">${title}</h3><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: ${BODY}">${text}</p><p style="margin: 4px 0 0; font-size: 14px; font-weight: 600; line-height: 2">${links.map(([t, u]) => `<a href="${u}" style="margin-right: 18px">${t} ↗</a>`).join("")}</p></div>`;
-const step = (n, t, on) => `<div style="border-top: ${on ? `3px solid ${BLUE}` : `1px solid ${RULE}`}; padding-top: ${on ? 8 : 10}px"><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: ${on ? BLUE : MUT}">${n}</div><div style="font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: ${on ? INK : MUT}">${t}</div></div>`;
+const tour = (src, href, len, alt) => `<a href="${href}" aria-label="${alt}" style="position: relative; flex: 0 1 152px; min-width: 0; display: block; border: 1px solid ${RULE}; background: ${TINT}; text-decoration: none"><img src="${A}${src}" alt="${alt}" width="152" height="86" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto"><span style="position: absolute; left: 0; bottom: 0; padding: 3px 8px; background: ${NIGHT}; color: #ffffff; font-size: 12px; font-weight: 700; letter-spacing: 0.06em">▶ ${len}</span></a>`;
+const work = (g, tag, title, text, links, media = "") => `<div style="background: #ffffff; border: 1px solid ${RULE}; padding: 12px 26px 22px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">${glyph(G[g], 120)}${media}</div>${label(tag)}<h3 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em">${title}</h3><p style="margin: 0; font-size: 15.5px; line-height: 1.5; color: ${BODY}">${text}</p><p style="margin: 4px 0 0; font-size: 14px; font-weight: 600; line-height: 2">${links.map(([t, u]) => `<a href="${u}" style="display: inline-block; margin-right: 18px">${t} ↗</a>`).join("")}</p></div>`;
+const step = (n, t, on) => `<div style="border-top: ${on ? `3px solid ${BLUE}` : `1px solid ${RULE}`}; padding-top: ${on ? 8 : 10}px"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: ${on ? BLUE : MUT}">${n}</div><div style="font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: ${on ? INK : MUT}">${t}</div></div>`;
 const photo = (style, alt = "Portrait of Arun Kumar Jayakodi") => `<img src="${IMG}" alt="${alt}" style="${style}">`;
 const isoGrid = svg("-260 -330 520 660", "", `<path d="${grid}" fill="none" stroke="#ffffff" stroke-opacity=".17" stroke-width="1.2"/>`, "position: absolute; left: 0; top: 0; width: 100%; height: 100%").replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ');
 const LI = "https://www.linkedin.com/in/arunkumarjayakodi", GH = "https://github.com/jakthegr8", HF = "https://huggingface.co/Tulifo", MAIL = "mailto:iam.arunkumar.tech@gmail.com";
 const navA = (t, h) => `<a href="${h}" style="text-decoration: none; line-height: 44px">${t}</a>`;
 const firm = t => `<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #ffffff">${t}</span>`;
-const cmd = t => `<code style="align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; font-family: ${CODE}; font-size: 12px; line-height: 1.4; color: #ffffff; background: ${NIGHT}; padding: 7px 10px">${t}</code>`;
+// a command may wrap between its words, never inside one: a hyphen would otherwise split a flag such as --marketplace
+const cmd = t => `<code style="align-self: flex-start; max-width: 100%; box-sizing: border-box; overflow-x: auto; font-family: ${CODE}; font-size: 12px; line-height: 1.4; color: #ffffff; background: ${NIGHT}; padding: 7px 10px">${t.split(" ").map(w => `<span style="white-space: nowrap">${w}</span>`).join(" ")}</code>`;
 const plugin = (file, alt, tag, name, url, text, cmds) => `<div style="display: flex; flex-direction: column; border: 1px solid ${RULE}; background: #ffffff">
 <video src="video/${file}.mp4" poster="video/${file}.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="${alt}" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: ${NIGHT}"></video>
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 20px">${label(tag, BLUE)}<h3 style="margin: 0; font-size: 21px; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em"><a href="${url}" style="text-decoration: none">${name} ↗</a></h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: ${BODY}">${text}</p>${cmds.map(cmd).join("")}<p style="margin: 2px 0 0; font-size: 13px; color: ${MUT}">Video music: Sascha Ende, <a href="https://ende.app/en">ende.app</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div>
@@ -215,7 +217,7 @@ const page = `<!doctype html>
 <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none">${photo(`display: block; width: 40px; height: 40px; object-fit: cover; object-position: 50% 10%; background: ${BLUE}`, "")}<span style="font-size: 17px; font-weight: 800; letter-spacing: -0.015em">Arun Kumar Jayakodi</span></a>
 <nav aria-label="Sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-size: 14.5px; font-weight: 600">
 ${navA("Results", "#results")}${navA("Work", "#work")}${navA("Plugins", "#plugins")}${navA("Experience", "#experience")}
-<a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: ${NIGHT}; color: #ffffff; text-decoration: none">Get in touch</a>
+<a class="hide-s" href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: ${NIGHT}; color: #ffffff; text-decoration: none">Get in touch</a>
 </nav>
 </header>
 
@@ -270,13 +272,13 @@ ${head("Selected work", "Things I built.", "Designed, written and shipped by me.
 ${label("Voice AI agent · Tulifo · 2026")}
 <h3 style="margin: 0; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em">Xiya, an AI interviewer</h3>
 <p style="margin: 0; font-size: 16.5px; line-height: 1.5; color: ${BODY}">Xiya introduces the role and records consent before anything is shared, then asks its own follow-ups, scores against a rubric and explains its recommendation. The decision stays with a person.</p>
-<p style="margin: 2px 0 0; font-size: 14px; font-weight: 600"><a href="https://tulifo.com">tulifo.com ↗</a></p>
+<p style="margin: 2px 0 0; font-size: 14px; font-weight: 600; line-height: 2"><a href="https://tulifo.com" style="display: inline-block">tulifo.com ↗</a></p>
 </div>
-<div style="flex: 2.2 1 520px; min-width: 0; overflow-x: auto">
+<div style="flex: 2.2 1 520px; min-width: 0"><p data-swipe-hint hidden style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: ${MUT}">Swipe sideways →</p><div data-swipe style="overflow-x: auto">
 <div style="min-width: 600px">
 ${path5}
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">${step("01", "Candidate joins")}${step("02", "Integrity checks")}${step("03 · model", "Xiya interviews", true)}${step("04 · model", "Rubric scoring")}${step("05 · people", "People decide")}</div>
-</div>
+</div></div>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-top: 20px">
@@ -315,13 +317,13 @@ ${label("Agent team")}
 ${label("Inside anu-agent-DLC-framework")}
 <h3 style="margin: 0; font-size: clamp(26px, 2.8vw, 34px); line-height: 1.1; font-weight: 800; letter-spacing: -0.025em">An agent team builds each change.</h3>
 <p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: ${BODY}">You approve the design and merge the PRs. In between, a tech lead, two senior devs, QA and security build, check and open each PR.</p>
-<p style="margin: 2px 0 0; font-size: 14px; font-weight: 600"><a href="https://github.com/Tulifo/anu">github.com/Tulifo/anu ↗</a></p>
+<p style="margin: 2px 0 0; font-size: 14px; font-weight: 600; line-height: 2"><a href="https://github.com/Tulifo/anu" style="display: inline-block">github.com/Tulifo/anu ↗</a></p>
 </div>
-<div style="flex: 2.2 1 520px; min-width: 0; overflow-x: auto">
+<div style="flex: 2.2 1 520px; min-width: 0"><p data-swipe-hint hidden style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: ${MUT}">Swipe sideways →</p><div data-swipe style="overflow-x: auto">
 <div style="min-width: 600px">
 ${team5}
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">${step("01 · you", "Approve the design")}${step("02 · agent", "Tech lead", true)}${step("03 · agents", "Two senior devs", true)}${step("04 · agents", "QA and security", true)}${step("05 · you", "Merge the PR")}</div>
-</div>
+</div></div>
 </div>
 </div>
 </div>
@@ -348,10 +350,10 @@ ${row("AWS Certified Solutions Architect – Professional", "2024", mark("aws", 
 <div style="${wrap}; padding-top: clamp(44px, 5.4vw, 72px)">
 ${head("Experience", "Eighteen years, six countries.", "From a first Rails job in Chennai in 2008 to Tulifo in 2026. The map plays the route in order.")}
 </div>
-<div style="${wrap}; margin-top: 12px"><div style="overflow-x: auto"><div style="min-width: 760px">${expMap}</div></div></div>
+<div style="${wrap}; margin-top: 12px"><p data-swipe-hint hidden style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: ${MUT}">Swipe sideways →</p><div data-swipe data-map style="overflow-x: auto"><div style="min-width: 760px">${expMap}</div></div></div>
 <div style="${wrap}; padding-bottom: clamp(44px, 5.4vw, 72px)">
-<p style="margin: 8px 0 0; text-align: right; font-size: 13px; font-weight: 600; color: ${MUT}">Eight roles · scroll →</p>
-<div tabindex="0" role="list" aria-label="Eight roles, oldest first. Scroll sideways." style="display: flex; gap: 14px; margin: 6px -2px 0; padding: 2px 2px 14px; overflow-x: auto; scroll-snap-type: x proximity">
+<div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px"><span style="margin-right: 4px; font-size: 13px; font-weight: 600; color: ${MUT}">Eight roles · oldest first</span>${[[-1, "Earlier roles", "M19 12H5M12 5l-7 7 7 7"], [1, "Later roles", "M5 12h14M12 5l7 7-7 7"]].map(([d, t, path]) => `<button type="button" class="fab" data-roles="${d}" aria-label="${t}" title="${t}" hidden style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid ${RULE}; background: #ffffff; color: ${INK}; cursor: pointer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="${path}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>`).join("")}</div>
+<div tabindex="0" role="list" data-roles-row aria-label="Eight roles, oldest first. Scroll sideways." style="display: flex; gap: 14px; margin: 6px -2px 0; padding: 2px 2px 14px; overflow-x: auto; scroll-snap-type: x proximity">
 ${job(0, "01", "2008 — 2012", "Rails Developer → Senior Software Engineer", "Lister Technologies, mobile-worx", "Chennai", "Rosetta Stone's language-learning platform, then ZestAdz, a mobile ad network.")}
 ${job(1, "02", "2012 — 2014", "Technical Lead → Senior Technical Lead", "Wipro", "India", "Technical delivery and architecture for the Base))) Harmony product, with a 12-person team.")}
 ${job(2, "03", "2014 — 2017", "Principal Engineer → Technical Architect", "Accenture", "India", "Enterprise systems for RPX Corporation and the Fontly web product. Star Performer of the Year, 2017.")}
@@ -378,7 +380,7 @@ ${job(7, "08", "2026 — now", "Co-Founder &amp; CTO", "Tulifo", "India", "Desig
 
 <footer id="page-end" style="${wrap}; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 20px; padding-bottom: 24px; font-family: ${MONO}; font-size: 13px; color: ${MUT}"><span>© <span data-year>2026</span> Arun Kumar Jayakodi</span><span>akj.is-a.dev</span></footer>
 
-<nav aria-label="Scroll the page" style="position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; flex-direction: column; gap: 8px">
+<nav class="fabs" aria-label="Scroll the page">
 <a class="fab" href="#page" aria-label="Scroll to top" title="Scroll to top" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; background: ${NIGHT}; color: #ffffff; box-shadow: 0 6px 18px rgba(11, 11, 10, 0.25)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 <a class="fab" href="#page-end" aria-label="Scroll to bottom" title="Scroll to bottom" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; background: ${NIGHT}; color: #ffffff; box-shadow: 0 6px 18px rgba(11, 11, 10, 0.25)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
 </nav>

@@ -4,6 +4,26 @@
 
   $("[data-year]").textContent = new Date().getFullYear();
 
+  /* ---------- sideways scrollers ---------- */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const roles = $("[data-roles-row]");
+  roles.scrollLeft = roles.scrollWidth; // open on the newest role
+  document.querySelectorAll("[data-roles]").forEach(b => {
+    b.hidden = false;
+    b.addEventListener("click", () => roles.scrollBy({ left: b.dataset.roles * 304, behavior: calm ? "auto" : "smooth" })); // 304: a card and its gap
+  });
+  const map = $("[data-map]");
+  map.scrollLeft = map.scrollWidth * 0.58 - map.clientWidth / 2; // on a phone, open on India, where the route is
+  // a "swipe" hint sits before each scroller and shows only while its content is cut
+  const hints = () => document.querySelectorAll("[data-swipe]").forEach(s => { s.previousElementSibling.hidden = s.scrollWidth <= s.clientWidth + 1; });
+  hints();
+  addEventListener("resize", hints);
+
+  /* ---------- floating buttons: on small screens they wait for the first scroll ---------- */
+  const fabs = $(".fabs"), showFabs = () => fabs.classList.toggle("on", scrollY > 300);
+  showFabs();
+  addEventListener("scroll", showFabs, { passive: true });
+
   /* ---------- activity heatmaps: one column per week, Sunday on top; days before `from` stay blank ---------- */
   const DAY = 864e5;
   const utc = iso => Date.parse(iso + "T00:00:00Z");

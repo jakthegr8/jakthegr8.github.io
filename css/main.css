@@ -8,6 +8,14 @@ a:focus-visible, video:focus-visible, [tabindex]:focus-visible { outline: 3px so
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: #1f3bff; color: #ffffff; padding: 8px 14px; }
 .skip:focus { top: 12px; }
 .fab:hover { background: #1f3bff !important; color: #ffffff !important; }
+.fabs { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; flex-direction: column; gap: 8px; }
+/* where the buttons sit over the text: smaller, side by side, and shown only after the first scroll (js adds .on) */
+@media (max-width: 1320px) {
+  .fabs { right: 12px; bottom: 12px; flex-direction: row; visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
+  .fabs.on { visibility: visible; opacity: 0.92; }
+  .fabs .fab { width: 40px !important; height: 40px !important; }
+}
+@media (max-width: 520px) { .hide-s { display: none !important; } }
 
 /* isometric drawings */
 .fade { -webkit-mask-image: radial-gradient(60% 70% at 50% 50%, #000 35%, transparent 100%); mask-image: radial-gradient(60% 70% at 50% 50%, #000 35%, transparent 100%); }
@@ -27,7 +35,7 @@ a:focus-visible, video:focus-visible, [tabindex]:focus-visible { outline: 3px so
 .heat__cells { --gap: 3px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(var(--weeks, 53), minmax(0, 12px)); gap: var(--gap); }
 .heat__cells i, .heat__legend i { aspect-ratio: 1; background: rgba(13, 13, 12, 0.08); }
 .heat__cells .out { background: none; }
-.heat__legend { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 11.5px; color: #5f5f59; }
+.heat__legend { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5f5f59; }
 .heat__legend i { width: 11px; }
 .heat .l1 { background: rgba(31, 59, 255, 0.28); }
 .heat .l2 { background: rgba(31, 59, 255, 0.5); }
