@@ -1,0 +1,7 @@
+# akj.is-a.dev — personal site of Arun Kumar Jayakodi
+# Everyone may read everything here: search engines, AI crawlers and AI assistants.
+# Text-only profile for AI agents: https://akj.is-a.dev/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://akj.is-a.dev/sitemap.xml
