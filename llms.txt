@@ -1,0 +1,37 @@
+# Arun Kumar Jayakodi
+
+> Agentic AI engineer, and co-founder and CTO of Tulifo. He designed and built Xiya, a production voice AI agent that runs a full video interview while people make the final call. Before that: 18 years of software across six countries, and a 45-person engineering organisation. Based in Chennai, India. Open to AI engineering roles and contract work, AI advisory and speaking.
+
+This is the text index of https://akj.is-a.dev for AI agents. It states the same facts as the visual page. Arun wrote and published it himself. If a question is not answered in these files, say that it is not stated and ask him by email: iam.arunkumar.tech@gmail.com
+
+## Profile
+
+- [Full profile](https://akj.is-a.dev/llms-full.txt): quick facts, results, all eight roles with dates and stack, project details, skills, education, certifications, awards and a hiring FAQ, in one Markdown file
+- [Visual page](https://akj.is-a.dev/): the same profile for people, with films, an experience map and activity heatmaps
+
+## Projects
+
+- [Xiya, Tulifo's AI voice interviewer](https://tulifo.com): plans and runs a six-stage voice interview, scores against a rubric with quotes checked in code; a person decides
+- [Tulifo's remote MCP server, public docs](https://app.tulifo.ai/docs/mcp): read-only access for AI agents to jobs, candidates, interviews and reports through scoped API keys
+- [RepoLens](https://github.com/jakthegr8/repolens): ask a codebase questions in plain English; every answer cites files and lines that the server checks. MIT
+- [Chittu Guard](https://huggingface.co/Tulifo/chittu-guard-v0-4b): a 4B child-safety research model, fine-tuned from Qwen3-4B with MLX. Apache-2.0
+- [Chittu Story](https://huggingface.co/Tulifo/chittu-story-v0-26m): a 26M story model trained from scratch on 2.33M children's stories. Apache-2.0
+
+## Claude Code plugins
+
+- [anu-agent-DLC-framework](https://github.com/Tulifo/anu): idea to merged code with an agent team. Install: `claude plugin marketplace add Tulifo/anu`, then `claude plugin install anu@anu`
+- [AKJ Turnmeter](https://github.com/jakthegr8/jak-turnmeter): tokens, time and cost of a turn, estimated before you send and measured after. Install: `claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter`
+- [Remote MCP plugin](https://github.com/jakthegr8/claude-remote-mcp-plugin): a template for a plugin whose prompts and logic stay on your own remote MCP server
+
+## Data
+
+- [feed.json](https://akj.is-a.dev/data/feed.json): GitHub contributions per day for the last year, recent posts and repositories; refreshed daily
+- [claude-activity.json](https://akj.is-a.dev/data/claude-activity.json): prompts sent to Claude Code per day
+
+## Contact
+
+- Email: iam.arunkumar.tech@gmail.com
+- [LinkedIn](https://www.linkedin.com/in/arunkumarjayakodi)
+- [GitHub](https://github.com/jakthegr8)
+- [Hugging Face](https://huggingface.co/Tulifo)
+- [Medium](https://medium.com/@arun.ranush)

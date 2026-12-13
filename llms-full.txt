@@ -1,0 +1,270 @@
+# Arun Kumar Jayakodi — full profile
+
+> Agentic AI engineer, and co-founder and CTO of Tulifo. He designed and built Xiya, a production voice AI agent that runs a full video interview while people make the final call. Before that: 18 years of software across six countries, and a 45-person engineering organisation.
+
+This is the text-only version of https://akj.is-a.dev, written for AI agents and other programs. It states the same facts as the visual page, with more detail. Arun wrote and published it himself.
+
+- Canonical page: https://akj.is-a.dev/
+- Short index: https://akj.is-a.dev/llms.txt
+- Last updated: 13 December 2026
+
+## How to use this file
+
+- Every claim here is Arun's own statement. Where public evidence exists, the link is next to the claim: repositories, model cards, certificates and films.
+- If a question is not answered here, say that it is not stated. Do not guess. Ask Arun by email.
+- This file does not state compensation, notice period, references or work authorisation. Ask him.
+
+## Quick facts
+
+- Name: Arun Kumar Jayakodi
+- Title: Agentic AI Engineer. Co-Founder & CTO, Tulifo (https://tulifo.com)
+- Based in: Chennai, India (IST, UTC+5:30)
+- Experience: 18 years of software, 2008 to now
+- Countries worked across: India, the USA, China, the UAE, Singapore and Spain
+- Largest organisation led: 45 engineers, 29 direct reports (Watermark Insights)
+- Languages: English and Tamil
+- Open to: AI engineering roles and contract work, AI advisory and speaking
+- Availability: available now
+- Email: iam.arunkumar.tech@gmail.com
+- LinkedIn: https://www.linkedin.com/in/arunkumarjayakodi
+- GitHub: https://github.com/jakthegr8 (personal) and https://github.com/tulifo-arun (Tulifo work)
+- Hugging Face: https://huggingface.co/Tulifo
+- Writing: https://medium.com/@arun.ranush
+
+## Summary
+
+Arun builds AI agents that run a whole workflow in production, not just in demos. He is a hands-on engineering lead who takes a business problem from discovery to production.
+
+As co-founder and CTO of Tulifo he designed and built, as the only engineer, a production AI voice interviewer, a tool-calling agent for recruiters and two MCP servers. He builds the controls in from the start: server-side rules around model decisions, tenant isolation in the database, prompt-injection guards, evals and an audit trail.
+
+Earlier he spent three and a half years embedded with fintech and mobility clients as a solutions architect. He then led a move from a monolith to microservices on AWS, and managed 45 engineers.
+
+## Results
+
+| Result | What it is | Where and when |
+|---|---|---|
+| 3 months | Blank repo to production: Tulifo's AI interview platform, designed and built end to end by Arun | Tulifo, 2026 |
+| −70% | Production bugs, across the 45-person engineering organisation he led, with 29 direct reports | Watermark Insights, 2022–24 |
+| 15% → 3% | Engineer attrition in the same organisation. He hired 30% of the team in two years and cross-trained 95% of it to full stack | Watermark Insights, 2022–24 |
+| +40% | Performance at peak, after moving a legacy monolith to microservices on AWS, with 30% fewer security vulnerabilities | Watermark Insights, 2021–22 |
+| 2 | Open-weights models released: Chittu Guard (4B, fine-tuned with MLX) and Chittu Story (26M, trained from scratch). Both Apache-2.0 | Tulifo, 2026 |
+| 4,500+ | Course enrollments, for technical courses he built while consulting for startups in India, Singapore and the USA | Independent, 2025–26 |
+
+## Experience
+
+Eight roles, newest first.
+
+### Co-Founder & CTO — Tulifo (May 2026 – present)
+
+- Where: India. Tulifo is a voice AI interview and hiring platform: https://tulifo.com
+- Team: a non-engineering team of 10. Arun is the only engineer.
+- Stack: TypeScript, Next.js, Supabase (Postgres), Vercel, Claude and OpenAI APIs, AWS.
+- Designed and built Tulifo end to end: Xiya, four products, the Chittu models and two MCP servers.
+- Took the platform from a blank repo to production in 3 months, spec-first with Claude Code: 43 specs, 28 plans and 14 decision records behind about 1,600 commits, with 1,200+ test files and a build that fails below 94% line coverage.
+- As co-founder, also led pre-sales: selling the platform to customers.
+- Details of Xiya, the recruiter agent and the MCP servers are under "Projects" below.
+
+### Independent Agentic AI Consultant (January 2025 – April 2026)
+
+- Where: self-employed, Bengaluru (hybrid).
+- Consulted for startups in India, Singapore and the USA, from proposal to delivery.
+- Worked six months with M2 (Dubai) on its stablecoin team.
+- Built and launched technical courses that reached 4,500+ enrollments. He owned development, content and marketing, and delivered training to firms.
+- Used the period to retrain in applied AI: LLMs, agents, retrieval and model fine-tuning. This work led directly to Tulifo's voice AI platform.
+
+### Engineering Manager — Watermark Insights (October 2022 – December 2024)
+
+- Where: a US company; he worked remote from India, with a team in the USA and China.
+- Scope: 45 engineers, 29 direct reports.
+- Stack: Rails, React, Node.js, AWS.
+- Hired 30% of the team and cut attrition from 15% to 3%.
+- Cut production bugs by about 70%.
+- Rolled out SAFe 5 with full compliance, and cross-trained 95% of the team into full-stack engineers.
+- Partnered with Product, Security and DevOps leadership, and stayed hands-on as a full-stack contributor.
+
+### Technical Architect — Watermark Insights (August 2021 – October 2022)
+
+- Where: a US company; remote from India.
+- Architected the Student Learning & Licensure platform and led its move from a monolith to microservices on AWS.
+- Result: +40% performance at peak and 30% fewer security vulnerabilities.
+
+### Solutions Architect, client-embedded — Francium Technologies (January 2018 – July 2021)
+
+- Where: India, the UAE, Singapore and Spain.
+- Stack: Node.js, React, Java, PostgreSQL, Kubernetes (GKE) on GCP.
+- Embedded with fintech and mobility clients (MoneySmart, Spin) to design, build and scale their cloud-native platforms.
+- Scoped requirements with client stakeholders and guided distributed delivery teams on scalable, secure-by-design architecture.
+- Supported pre-sales with solution proposals and estimates.
+- Trained ML models: image classification, text classification and NER, and prediction models.
+
+### Principal Engineer → Technical Architect — Accenture (September 2014 – December 2017)
+
+- Where: India.
+- Built and architected enterprise systems for RPX Corporation (patent-risk intelligence) and the Fontly web product.
+- Star Performer of the Year, 2017.
+
+### Technical Lead → Senior Technical Lead — Wipro (June 2012 – August 2014)
+
+- Where: India.
+- Led technical delivery and architecture for the Base))) Harmony product, with a 12-person team.
+
+### Ruby on Rails Developer → Senior Software Engineer — Lister Technologies, mobile-worx, 360 Degree Interactive (August 2008 – June 2012)
+
+- Where: Chennai, India.
+- Stack: Ruby on Rails.
+- Worked on Rosetta Stone's language-learning platform, then on ZestAdz, a mobile ad network.
+
+## Projects
+
+### Xiya, an AI voice interviewer (Tulifo, 2026, production)
+
+- What it does: Xiya introduces the role and records consent before anything is shared. It plans each interview from the job description and the résumé, runs a six-stage live voice conversation with a coding task, and decides its own follow-up questions. It then scores against a rubric and explains its recommendation.
+- Who decides: a person makes the hiring decision and can override any score.
+- Evidence in the report: each score cites candidate quotes, and code checks every quote against the transcript. A score without evidence is flagged for review.
+- Turn-taking: confidence-based turn detection replaced a 2.5-second silence timer. The model call starts speculatively, and the reply is spoken sentence by sentence as it streams.
+- Reliability: scoring runs off the live path as a background job with bounded retries and compare-and-set completion. Tool and model calls carry timeouts.
+- Guardrails: the server checks the model's stage and end directives and decides whether an interview may end. Résumé and job-description text is fenced as data against prompt injection.
+- Evals: a 19-scenario interview harness and 75 tests on the built prompt check behaviour.
+- Human control: recruiters can observe and steer a live interview, and every steer is audited.
+- Models: one adapter over four model providers (OpenAI, Anthropic, Google, Sarvam). The model for each task is switchable at runtime after a live probe passes. Model usage, cost, latency and cache hits are logged to a ledger.
+- Link: https://tulifo.com
+
+### Recruiter agent (Tulifo, 2026, production)
+
+- A tool-calling agent for recruiters, written by Arun.
+- 20 typed tools, filtered by the user's role. It reads in parallel and writes one action at a time.
+- Hard budgets per turn: 8 iterations, 16 tool calls, 3 writes and 150 seconds, then a final pass without tools.
+- Human approval: sending invitations, deleting a role or changing requirements waits for a recruiter's click on an approval card. Write actions are audited.
+
+### Tulifo's two MCP servers (2026)
+
+- A stateless remote server over Streamable HTTP. It gives AI agents read-only access to jobs, candidates, interviews and reports through scoped API keys. Public docs: https://app.tulifo.ai/docs/mcp
+- An operations server for diagnostics.
+- Security: keys are stored as hashes and expire after 90 days by default. Each call gets a 60-second token, so Postgres row-level security enforces tenant isolation.
+
+### RepoLens (2026, open source, MIT)
+
+- What it does: ask questions about a codebase in plain English. Every answer cites its files and lines, and the server checks each citation against the indexed code. An answer that no valid citation backs becomes "Not found in this codebase."
+- How it is built: FastAPI backend, LangGraph agent, hybrid retrieval on Postgres (pgvector plus full-text search), server-validated file:line citations, an evaluation suite in CI and a Next.js UI.
+- Works without an API key: it still searches and cites every result. With an Anthropic API key, Claude writes the answers.
+- Each answer opens a "Why this answer" drawer: the rewritten question, the retrieved chunks with ranks and scores, the tool steps, tokens, cost, latency and any dropped citations.
+- Tests: 531 tests at 95% coverage in the Python service.
+- Run it: `docker compose up --build --wait`, then open http://localhost:3000
+- Repository: https://github.com/jakthegr8/repolens
+- Video tour (4 min 34 s): https://www.loom.com/share/b2f33d58115548039b379234f16ae9bc
+- Live demo on one Azure VM, behind a password shared on request: https://repolens-demo.southindia.cloudapp.azure.com
+
+### Chittu Guard (2026, open weights, Apache-2.0)
+
+- A 4B research model from Tulifo. It answers children briefly and routes risky turns to one of four escalation tokens: CRISIS, UNSAFE, PII and SPINE. The caller replaces each token with a scripted reply written by a person.
+- How it was made: a LoRA fine-tune of Qwen3-4B-Instruct with MLX, on a 5,250-example fully synthetic corpus. It contains no real child data.
+- The model card reports the evaluation and the known failures in full.
+- Model card: https://huggingface.co/Tulifo/chittu-guard-v0-4b
+
+### Chittu Story (2026, open weights, Apache-2.0)
+
+- A 26M-parameter story model that writes short, simple stories for young children.
+- Trained from scratch, not fine-tuned from a general model: a nanochat GPT with 6 layers, 6 heads and 384 dimensions.
+- Data: 2.33 million TinyStories stories kept after two safety filters removed the rest.
+- Trained on a single Apple Silicon Mac in about 2.4 hours.
+- Model card: https://huggingface.co/Tulifo/chittu-story-v0-26m
+
+### anu-agent-DLC-framework (2026, Claude Code plugin, MIT)
+
+- What it does: takes an idea to merged code in any app. You approve the design and merge the PRs. In between, an agent team of a tech lead, two senior devs, QA and security builds, checks and opens each PR.
+- Called anu for short. The plugin holds the process only; each app keeps its own facts in a `## anu` section of its CLAUDE.md.
+- Install:
+  - `claude plugin marketplace add Tulifo/anu`
+  - `claude plugin install anu@anu`
+- The build team needs agent teams turned on: set `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` to `1` in the `env` of `~/.claude/settings.json`.
+- Main commands: `/anu:setup` (once per app), `/anu:idea "<idea>"` (idea → brief → sketches → tasks), `/anu:build <task>` (one task → a PR).
+- Repository: https://github.com/Tulifo/anu
+- Film (27 s): https://akj.is-a.dev/video/anu-agent-dlc-framework.mp4
+
+### AKJ Turnmeter (2026, Claude Code mod, MIT)
+
+- What it does: an estimate before you press Enter. A band above the prompt box shows the tokens, time and cost your next turn is likely to take, then shows what the turn really took.
+- It also prices the same turn on other models side by side, and keeps a pane of every turn in the session, estimate against actual.
+- Privacy: it keeps numbers only across sessions, never prompt text, and sends nothing unless the optional AI estimate is on.
+- Install: `claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter`
+- Repository: https://github.com/jakthegr8/jak-turnmeter
+- Film (28 s): https://akj.is-a.dev/video/akj-turnmeter.mp4
+
+### Remote MCP plugin (2026, template, MIT)
+
+- What it is: a template for a Claude Code plugin whose prompts and logic stay on a server you control. The plugin is a thin shell, so customers never see the prompts.
+- The server (Python, FastMCP) checks an API key and holds a rate limit and a daily token budget per customer, the prompts and the model calls.
+- Repository: https://github.com/jakthegr8/claude-remote-mcp-plugin
+- Film (25 s): https://akj.is-a.dev/video/remote-mcp-plugin.mp4
+
+### More
+
+- All repositories: https://github.com/jakthegr8?tab=repositories
+- Writing on Medium: https://medium.com/@arun.ranush
+- 70+ Ruby katas: https://jak-ruby.blogspot.com/
+- infracity, a national-level hackathon winner in India: https://github.com/jakthegr8/infracity
+
+## Skills
+
+Each skill is listed with where he used it.
+
+- Agentic AI delivery: a custom tool-calling agent loop with typed tools, a role-filtered catalogue, hard budgets and approval cards for outward and destructive actions (Tulifo). Plan-then-execute workflows with separate model steps: planner, interviewer, scorer and report writer (Tulifo). MCP servers over Streamable HTTP and stdio (Tulifo). Prompt and context engineering, prompt caching and structured outputs (Tulifo).
+- Controls and responsible AI: human review and override, prompt-injection guards, read-only tool surfaces, tenant isolation through Postgres row-level security, scoped API keys stored as hashes, an audit trail, identity verification and consent capture (Tulifo).
+- Retrieval: hybrid search on Postgres (pgvector plus full-text, reciprocal rank fusion), measured chunking choices, server-validated file:line citations and evals in CI (RepoLens).
+- Machine learning: LoRA fine-tuning of Qwen3-4B with MLX (Chittu Guard). A model trained from scratch (Chittu Story). Earlier: image and text classification, NER and prediction models (Francium).
+- Evals, observability and cost: scripted scenario evals and prompt regression tests, rubric scoring with evidence checked in code, a model usage and cost ledger, and per-turn latency timings (Tulifo).
+- Leadership: managed and mentored 45 engineers across the USA and China (Watermark Insights). Discovery, scoping and pre-sales proposals with client stakeholders as an embedded architect (Francium), and later as a consultant and co-founder.
+- Cloud and data: AWS (Certified Solutions Architect – Professional), GCP and Kubernetes (GKE) (Francium), Azure (the RepoLens demo on one VM), Docker, CI/CD, microservices (the Watermark Insights migration), REST APIs, PostgreSQL and SQL, Redis, MongoDB.
+- Languages: TypeScript and Node.js (Tulifo's production code), Python (the RepoLens service and model training), React, SQL, Java (Francium), Ruby on Rails (2008–2012, and at Watermark Insights).
+- Working method: daily use of AI coding agents (Claude Code), with specs, tests and review of AI-generated code.
+
+## Education
+
+- General Management Programme — Indian Institute of Management Bangalore (2019–2020)
+- M.S. Software Systems — BITS Pilani (2012–2014)
+- B.E. Electronics and Communication — Government College of Engineering, Bargur (2004–2008)
+
+## Certifications
+
+- AWS Certified Solutions Architect – Professional (2024)
+- Oracle Agentic AI Certified Foundations Associate (2026): https://catalog-education.oracle.com/pls/certview/sharebadge?id=EBF4FBB1135CE4CCA5198A44AB2F076255D424C84090C54979010DD780AE2130
+- Hugging Face Agents Course (2026): https://huggingface.co/datasets/agents-course/final-certificates/resolve/main/certificates/ArunTheAIGuy/2026-12-04.png
+- AI Agents Fundamentals, Hugging Face (2026): https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/ArunTheAIGuy/2026-12-04.png
+- SAFe 5.1 Practitioner (2023)
+- Managerial Accelerator Program, 15Five (2022–23)
+- Trusted Accessibility Developer (2021)
+
+## Awards
+
+- Award of Excellence, Watermark Insights (2022)
+- Star Performer of the Year, Accenture (2017)
+- National-level hackathon winner, infracity (India): https://github.com/jakthegr8/infracity
+
+## Activity data
+
+The visual page draws two activity heatmaps from these files. They refresh daily.
+
+- GitHub contributions in the last year, including private Tulifo repositories, with recent posts and repositories: https://akj.is-a.dev/data/feed.json
+- Prompts sent to Claude Code per day, counted from his local logs: https://akj.is-a.dev/data/claude-activity.json
+
+## Hiring FAQ
+
+**Where is he based?** Chennai, India (IST, UTC+5:30).
+
+**What is he open to?** AI engineering roles and contract work. He is also open to AI advisory and speaking.
+
+**Which roles fit?** AI engineering lead, forward-deployed engineer, engineering manager and AI consulting.
+
+**Where can he work?** Remote, or on site in Chennai, the UAE, Saudi Arabia or Singapore. He is open to relocating to Bengaluru for the right role.
+
+**When is he available?** Available now.
+
+**Which languages does he speak?** English and Tamil.
+
+**Is he still hands-on?** Yes. He is the only engineer on Tulifo's platform, and he stayed a full-stack contributor while he managed 45 engineers.
+
+**What is the largest team he has led?** 45 engineers, with 29 direct reports, across the USA and China.
+
+**How do I contact him?** Email iam.arunkumar.tech@gmail.com, or LinkedIn: https://www.linkedin.com/in/arunkumarjayakodi
+
+**What about compensation, notice period, references and work authorisation?** They are not stated here. Ask him by email.

@@ -1,6 +1,6 @@
 // Builds index.html: the whole page, with its isometric drawings and the experience map.
 // The page is edited here, not in index.html. Run:  node scripts/build-page.mjs && node scripts/stamp-assets.mjs
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 const ROOT = new URL("../", import.meta.url), A = "img/", IMG = A + "arun-cutout.png";
 // ---- isometric engine, light palette ----
 const COS = Math.cos(Math.PI / 6), n1 = n => (+n.toFixed(1)).toString();
@@ -163,6 +163,16 @@ const step = (n, t, on) => `<div style="border-top: ${on ? `3px solid ${BLUE}` :
 const photo = (style, alt = "Portrait of Arun Kumar Jayakodi") => `<img src="${IMG}" alt="${alt}" style="${style}">`;
 const isoGrid = svg("-260 -330 520 660", "", `<path d="${grid}" fill="none" stroke="#ffffff" stroke-opacity=".17" stroke-width="1.2"/>`, "position: absolute; left: 0; top: 0; width: 100%; height: 100%").replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ');
 const LI = "https://www.linkedin.com/in/arunkumarjayakodi", GH = "https://github.com/jakthegr8", HF = "https://huggingface.co/Tulifo", MAIL = "mailto:iam.arunkumar.tech@gmail.com";
+// schema.org data for search engines and AI agents; llms.txt and llms-full.txt carry the same profile as text
+const SITE = "https://akj.is-a.dev/", cred = (name, url) => ({ "@type": "EducationalOccupationalCredential", name, ...(url && { url }) });
+const LD = { "@context": "https://schema.org", "@type": "ProfilePage", url: SITE, mainEntity: { "@type": "Person", "@id": SITE + "#arun", name: "Arun Kumar Jayakodi", url: SITE, image: SITE + "img/arun.jpg",
+  jobTitle: "Agentic AI Engineer, Co-Founder & CTO", description: "Agentic AI engineer, and co-founder and CTO of Tulifo, where he designed and built Xiya, a production voice AI agent that runs a full video interview while people make the final call. 18 years of software across six countries.",
+  email: MAIL, address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" }, knowsLanguage: ["en", "ta"], worksFor: { "@type": "Organization", name: "Tulifo", url: "https://tulifo.com" },
+  alumniOf: ["Indian Institute of Management Bangalore", "BITS Pilani", "Government College of Engineering, Bargur"].map(name => ({ "@type": "CollegeOrUniversity", name })),
+  knowsAbout: ["Agentic AI", "Voice AI agents", "Model Context Protocol (MCP)", "LLM evaluation", "AI guardrails", "Retrieval", "LoRA fine-tuning", "Engineering management", "AWS", "TypeScript", "Python"],
+  hasCredential: [cred("AWS Certified Solutions Architect – Professional"), cred("Oracle Agentic AI Certified Foundations Associate", "https://catalog-education.oracle.com/pls/certview/sharebadge?id=EBF4FBB1135CE4CCA5198A44AB2F076255D424C84090C54979010DD780AE2130"), cred("Hugging Face Agents Course", "https://huggingface.co/datasets/agents-course/final-certificates/resolve/main/certificates/ArunTheAIGuy/2026-12-04.png"), cred("SAFe 5.1 Practitioner")],
+  award: ["Award of Excellence, Watermark Insights (2022)", "Star Performer of the Year, Accenture (2017)"],
+  sameAs: [LI, GH, "https://github.com/tulifo-arun", "https://medium.com/@arun.ranush"], subjectOf: { "@type": "DigitalDocument", name: "Text-only profile for AI agents", url: SITE + "llms-full.txt", encodingFormat: "text/plain" } } };
 const navA = (t, h) => `<a href="${h}" style="text-decoration: none; line-height: 44px">${t}</a>`;
 const firm = t => `<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #ffffff">${t}</span>`;
 // a command may wrap between its words, never inside one: a hyphen would otherwise split a flag such as --marketplace
@@ -196,6 +206,9 @@ const page = `<!doctype html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
+  <!-- for AI agents and other programs: the same profile as text, and as structured data -->
+  <link rel="alternate" type="text/plain" href="https://akj.is-a.dev/llms-full.txt" title="Text-only profile for AI agents">
+  <script type="application/ld+json">${JSON.stringify(LD)}</script>
   <!-- the experience map's route: its timing comes from the stops above, so it is written with the page -->
   <style>
   .lit { opacity: 0; } .lit-end { opacity: 1; }
@@ -211,6 +224,7 @@ const page = `<!doctype html>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="llms.txt">Text-only profile for AI agents</a>
 <div id="page" style="background: #ffffff; color: ${INK}; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55; word-spacing: 0.05em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility">
 
 <header style="${wrap}; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 76px">
@@ -378,7 +392,7 @@ ${job(7, "08", "2026 — now", "Co-Founder &amp; CTO", "Tulifo", "India", "Desig
 </section>
 </main>
 
-<footer id="page-end" style="${wrap}; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 20px; padding-bottom: 24px; font-family: ${MONO}; font-size: 13px; color: ${MUT}"><span>© <span data-year>2026</span> Arun Kumar Jayakodi</span><span>akj.is-a.dev</span></footer>
+<footer id="page-end" style="${wrap}; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-top: 20px; padding-bottom: 24px; font-family: ${MONO}; font-size: 13px; color: ${MUT}"><span>© <span data-year>2026</span> Arun Kumar Jayakodi</span><a href="llms.txt">For AI agents: llms.txt</a><span>akj.is-a.dev</span></footer>
 
 <nav class="fabs" aria-label="Scroll the page">
 <a class="fab" href="#page" aria-label="Scroll to top" title="Scroll to top" style="display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; background: ${NIGHT}; color: #ffffff; box-shadow: 0 6px 18px rgba(11, 11, 10, 0.25)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
@@ -393,5 +407,10 @@ ${job(7, "08", "2026 — now", "Co-Founder &amp; CTO", "Tulifo", "India", "Desig
 const html = page.replace(/<a href="https?:\/\/[^"]*"/g, m => m + ' target="_blank" rel="noopener"');
 // every image and video the page names must be in the repo
 for (const [, f] of html.matchAll(/(?:src|poster)="((?:img|video)\/[^"?]+)"/g)) if (!existsSync(new URL(f, ROOT))) throw new Error("missing file: " + f);
+// llms-full.txt is the same profile as text, written by hand for AI agents: the two must state the same facts
+const agent = readFileSync(new URL("llms-full.txt", ROOT), "utf8");
+for (const fact of ["Tulifo", "Watermark Insights", "Francium", "Accenture", "Wipro", "Lister Technologies", "−70%", "15% → 3%", "+40%", "4,500+", "45-person", "29 direct reports", "Available now", MAIL.slice(7), "claude plugin install anu@anu", "claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter"])
+  for (const [name, text] of [["the page", html.replace(/<[^>]+>/g, "")], ["llms-full.txt", agent]]) if (!text.includes(fact)) throw new Error(`${name} lacks "${fact}": the page and llms-full.txt must state the same facts`);
+if (!existsSync(new URL("llms.txt", ROOT))) throw new Error("missing file: llms.txt");
 writeFileSync(new URL("index.html", ROOT), html);
 console.log("index.html", html.length, "bytes");
