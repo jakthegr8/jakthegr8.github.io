@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T14:30:50.023Z",
+ "generated": "2026-12-17T09:58:53.320Z",
  "profile": {
   "repos": 42,
   "gists": 69,
@@ -992,12 +992,21 @@
  ],
  "repos": [
   {
+   "name": "repolens",
+   "url": "https://github.com/jakthegr8/repolens",
+   "description": "Ask questions about a codebase and get answers that cite the exact files and lines.",
+   "language": "Python",
+   "stars": 0,
+   "pushed": "2026-12-17T07:42:25Z",
+   "created": "2026-11-25T20:13:49Z"
+  },
+  {
    "name": "claude-remote-mcp-plugin",
    "url": "https://github.com/jakthegr8/claude-remote-mcp-plugin",
    "description": "Template: a Claude Code plugin whose prompts and logic stay on your own remote MCP server",
    "language": "Python",
    "stars": 0,
-   "pushed": "2026-12-16T13:34:37Z",
+   "pushed": "2026-12-16T18:07:47Z",
    "created": "2026-12-11T09:16:15Z"
   },
   {
@@ -1006,7 +1015,7 @@
    "description": "My personal website",
    "language": "HTML",
    "stars": 0,
-   "pushed": "2026-12-15T23:19:59Z",
+   "pushed": "2026-12-16T14:30:51Z",
    "created": "2020-03-02T11:16:50Z"
   },
   {
@@ -1017,15 +1026,6 @@
    "stars": 0,
    "pushed": "2026-12-12T15:47:35Z",
    "created": "2026-12-11T09:08:54Z"
-  },
-  {
-   "name": "repolens",
-   "url": "https://github.com/jakthegr8/repolens",
-   "description": "Ask questions about a codebase and get answers that cite the exact files and lines.",
-   "language": "Python",
-   "stars": 0,
-   "pushed": "2026-11-30T06:37:56Z",
-   "created": "2026-11-25T20:13:49Z"
   },
   {
    "name": "leet_code_refresh",
@@ -1183,7 +1183,7 @@
  ],
  "contributions": {
   "user": "tulifo-arun",
-  "total": 4084,
+  "total": 4089,
   "days": [
    [
     "2025-12-14",
@@ -2656,6 +2656,10 @@
    [
     "2026-12-16",
     10
+   ],
+   [
+    "2026-12-17",
+    5
    ]
   ]
  }
