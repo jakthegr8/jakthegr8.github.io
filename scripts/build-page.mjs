@@ -179,9 +179,10 @@ const navA = (t, h) => `<a href="${h}" style="text-decoration: none; line-height
 const firm = t => `<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: #ffffff">${t}</span>`;
 // a command may wrap between its words, never inside one: a hyphen would otherwise split a flag such as --marketplace
 const cmd = t => `<code style="align-self: flex-start; max-width: 100%; box-sizing: border-box; overflow-x: auto; font-family: ${CODE}; font-size: 12px; line-height: 1.4; color: #ffffff; background: ${NIGHT}; padding: 7px 10px">${t.split(" ").map(w => `<span style="white-space: nowrap">${w}</span>`).join(" ")}</code>`;
-const plugin = (file, alt, tag, name, url, text, cmds) => `<div style="display: flex; flex-direction: column; border: 1px solid ${RULE}; background: #ffffff">
-<div style="position: relative"><video src="video/${file}.mp4" poster="video/${file}.jpg" width="1280" height="720" controls playsinline preload="none" data-len="${alt.match(/(\d+) seconds/)[1]}" aria-label="${alt}" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: ${NIGHT}"></video></div>
-<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 20px">${label(tag, BLUE)}<h3 style="margin: 0; font-size: 20px; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em"><a href="${url}" style="text-decoration: none">${name} ↗</a></h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: ${BODY}">${text}</p>${cmds.map(cmd).join("")}<p style="margin: 2px 0 0; font-size: 13px; color: ${MUT}">Video music: Sascha Ende, <a href="https://ende.app/en">ende.app</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div>
+const MUSIC = `Video music: Sascha Ende, <a href="https://ende.app/en">ende.app</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.`;
+const plugin = (file, alt, tag, name, url, text, cmds, note = MUSIC) => `<div style="display: flex; flex-direction: column; border: 1px solid ${RULE}; background: #ffffff">
+<div style="position: relative"><video src="video/${file}.mp4" poster="video/${file}.jpg" width="1280" height="720" controls playsinline preload="none" data-len="${alt.match(/\d+ (?:s|min)/)[0]}" aria-label="${alt}" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: ${NIGHT}"></video></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 20px">${label(tag, BLUE)}<h3 style="margin: 0; font-size: 20px; line-height: 1.15; font-weight: 800; letter-spacing: -0.025em"><a href="${url}" style="text-decoration: none">${name} ↗</a></h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: ${BODY}">${text}</p>${cmds.map(cmd).join("")}<p style="margin: 2px 0 0; font-size: 13px; color: ${MUT}">${note}</p></div>
 </div>`;
 const legend = note => `<p class="heat__legend" aria-hidden="true">${note}Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</p>`;
 // js/main.js fills each map from data/feed.json and data/claude-activity.json, then shows it
@@ -259,7 +260,7 @@ ${photo("display: block; position: absolute; left: 0; top: 22px; width: 100%; he
 <section aria-label="In numbers" style="background: ${NIGHT}; color: #ffffff">
 <div style="${wrap}; padding-top: 48px; padding-bottom: 34px">
 <div style="display: flex; flex-wrap: wrap; gap: 30px 40px">
-${big("18", "years building software")}${big("6", "countries worked in")}${big("8", "roles, developer to CTO")}${big("3", "Claude Code plugins published")}
+${big("18", "years building software")}${big("6", "countries worked in")}${big("8", "roles, developer to CTO")}${big("4", "Claude Code plugins published")}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 34px; margin-top: 38px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.22)">
 <span style="font-family: ${MONO}; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #b4b4ad">Where</span>
@@ -306,11 +307,12 @@ ${work("story", "Open weights · Apache-2.0", "Chittu Guard and Chittu Story", "
 </section>
 
 <section id="plugins" style="${wrap}; ${band}">
-${head("Open source · Claude Code", "Plugins I published.", "Three tools for Claude Code, each with a short film.")}
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 36px">
+${head("Open source · Claude Code", "Plugins I published.", "Four tools for Claude Code, each with a film.")}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; margin-top: 36px">
 ${plugin("anu-agent-dlc-framework", "anu-agent-DLC-framework in 27 seconds, with music: building a house, where you approve the drawing and get the key", "Claude Code plugin", "anu-agent-DLC-framework", "https://github.com/Tulifo/anu", "Idea to merged code in any app. You approve the design and merge the PRs. In between, an agent team of a tech lead, two senior devs, QA and security builds, checks and opens each PR.", ["claude plugin marketplace add Tulifo/anu", "claude plugin install anu@anu"])}
 ${plugin("akj-turnmeter", "AKJ Turnmeter in 28 seconds, with music: a taxi ride where you see the fare before you go, then the real band", "Claude Code mod", "AKJ Turnmeter", "https://github.com/jakthegr8/jak-turnmeter", "An estimate before you press Enter. A band above the prompt box shows the tokens, time and cost your next turn is likely to take, then shows what the turn really took.", ["claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter"])}
 ${plugin("remote-mcp-plugin", "The remote MCP plugin in 25 seconds, with music: a restaurant where the customer gets the dish but never sees the recipe", "Template", "Remote MCP plugin", "https://github.com/jakthegr8/claude-remote-mcp-plugin", "Share a Claude Code plugin without sharing its prompts. The prompts, logic and model calls stay on your own remote MCP server, with API keys, rate limits and a daily token budget per customer.", [])}
+${plugin("anu-plugin-bench", "anu-plugin-bench in 4 minutes, narrated, with subtitles: one comparison from install to report", "Claude Code plugin", "anu-plugin-bench", "https://github.com/jakthegr8/anu-plugin-bench", "Find out whether your Claude Code plugin beats its rivals, and what it costs. Every tool gets the same tasks, model and budget. Hidden tests and blind graders judge the code by rules locked before the first run.", ["claude plugin marketplace add jakthegr8/anu-plugin-bench", "claude plugin install anu-plugin-bench@anu-plugin-bench"], "The film shows one real round that includes my own plugin, anu. Each tool ran once per task, so it proves no lead.")}
 </div>
 </section>
 
@@ -413,7 +415,7 @@ const html = page.replace(/<a href="https?:\/\/[^"]*"/g, m => m + ' target="_bla
 for (const [, f] of html.matchAll(/(?:src|poster)="((?:img|video)\/[^"?]+)"/g)) if (!existsSync(new URL(f, ROOT))) throw new Error("missing file: " + f);
 // llms-full.txt is the same profile as text, written by hand for AI agents: the two must state the same facts
 const agent = readFileSync(new URL("llms-full.txt", ROOT), "utf8");
-for (const fact of ["Tulifo", "Watermark Insights", "Francium", "Accenture", "Wipro", "Lister Technologies", "−70%", "15% → 3%", "+40%", "4,500+", "45-person", "29 direct reports", "Available now", MAIL.slice(7), "claude plugin install anu@anu", "claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter"])
+for (const fact of ["Tulifo", "Watermark Insights", "Francium", "Accenture", "Wipro", "Lister Technologies", "−70%", "15% → 3%", "+40%", "4,500+", "45-person", "29 direct reports", "Available now", MAIL.slice(7), "claude plugin install anu@anu", "claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter", "claude plugin install anu-plugin-bench@anu-plugin-bench"])
   for (const [name, text] of [["the page", html.replace(/<[^>]+>/g, "")], ["llms-full.txt", agent]]) if (!text.includes(fact)) throw new Error(`${name} lacks "${fact}": the page and llms-full.txt must state the same facts`);
 if (!existsSync(new URL("llms.txt", ROOT))) throw new Error("missing file: llms.txt");
 writeFileSync(new URL("index.html", ROOT), html);
