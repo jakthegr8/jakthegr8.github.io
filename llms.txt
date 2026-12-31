@@ -23,6 +23,7 @@ This is the text index of https://akj.is-a.dev for AI agents. It states the same
 - [AKJ Turnmeter](https://github.com/jakthegr8/jak-turnmeter): tokens, time and cost of a turn, estimated before you send and measured after. Install: `claude plugin install jak-turnmeter --marketplace jakthegr8/jak-turnmeter`
 - [Remote MCP plugin](https://github.com/jakthegr8/claude-remote-mcp-plugin): a template for a plugin whose prompts and logic stay on your own remote MCP server
 - [anu-plugin-bench](https://github.com/jakthegr8/anu-plugin-bench): compares a Claude Code plugin with its rivals on the same tasks, with hidden tests, blind grading and cost. Install: `claude plugin marketplace add jakthegr8/anu-plugin-bench`, then `claude plugin install anu-plugin-bench@anu-plugin-bench`
+- Spec Review Plugin (private for now): no code before people approve the plan. Film: https://akj.is-a.dev/video/spec-review-plugin.mp4
 
 ## Data
 
