@@ -25,7 +25,7 @@
     b.type = "button";
     b.className = "play";
     b.setAttribute("aria-label", "Play: " + v.getAttribute("aria-label"));
-    t.textContent = `▶ Play · ${v.dataset.len} s`;
+    t.textContent = `▶ Play · ${v.dataset.len}`;
     b.append(t);
     b.addEventListener("click", () => { b.remove(); v.controls = true; v.play(); v.focus(); });
     v.controls = false; // without this script the browser's own controls stay

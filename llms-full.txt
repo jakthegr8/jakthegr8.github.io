@@ -197,6 +197,16 @@ Eight roles, newest first.
 - Repository: https://github.com/jakthegr8/claude-remote-mcp-plugin
 - Film (25 s): https://akj.is-a.dev/video/remote-mcp-plugin.mp4
 
+### anu-plugin-bench (2026, Claude Code plugin, MIT)
+
+- What it does: finds out whether your Claude Code plugin beats its rivals, and what it costs. Every tool gets the same tasks, model and budget. Hidden tests and blind graders judge the code by rules locked before the first run.
+- Plain Claude Code always takes part, to show what a plugin adds. The verdict is ahead, level or behind.
+- Install:
+  - `claude plugin marketplace add jakthegr8/anu-plugin-bench`
+  - `claude plugin install anu-plugin-bench@anu-plugin-bench`
+- Repository: https://github.com/jakthegr8/anu-plugin-bench
+- Film (4 min 14 s): https://akj.is-a.dev/video/anu-plugin-bench.mp4. It shows one real round that includes Arun's own plugin, anu. Each tool ran once per task, so it proves no lead.
+
 ### More
 
 - All repositories: https://github.com/jakthegr8?tab=repositories
